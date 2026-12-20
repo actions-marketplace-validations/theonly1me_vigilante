@@ -30,7 +30,7 @@ jobs:
     steps:
       - id: release
         if: github.event_name == 'push' || inputs.tag == ''
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
@@ -88,7 +88,7 @@ jobs:
         run: packaging/crate-published.sh "$TAG" >> "$GITHUB_OUTPUT"
       - id: auth
         if: steps.published.outputs.exists == 'false' && env.HAS_TOKEN == 'false'
-        uses: rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18 # v1.0.5
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - if: steps.published.outputs.exists == 'false'
         run: |
           rustup toolchain install stable --profile minimal
@@ -115,7 +115,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - run: packaging/download-release.sh "$TAG" "$PATTERN" "$FOLDER"
@@ -151,7 +151,7 @@ jobs:
           TAG: ${{ needs.release-please.outputs.tag }}
           PATTERN: "*.whl"
           FOLDER: wheels
-      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: wheels/
           skip-existing: true
